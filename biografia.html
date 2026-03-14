@@ -1,0 +1,670 @@
+
+<style>
+
+body {
+  font-family: 'Merriweather', serif;
+  background-color: #fdf9f1;
+  color: #3b1f1f;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: #800000;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+nav {
+  background-color: #f8e8d0;
+  padding: 5px;
+  text-align: center;
+  transition: background-color 0.3s ease;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+nav a {
+  color: #800000;
+  margin: 0 5px;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+nav a:hover, nav a:focus, nav a.active {
+  background-color: #800000;
+  color: white;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+section {
+  margin-bottom: 40px;
+}
+
+h1 {
+  color: #ffffff;
+}
+
+h2 {
+  color: #800000;
+}
+
+blockquote {
+  font-style: italic;
+  color: #5a3e3e;
+  border-left: 4px solid #d6b587;
+  background-color: #f9f4ec;
+  padding: 10px 15px;
+  border-radius: 5px;
+  margin: 20px 0;
+}
+
+footer {
+  background-color: #800000;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.img-biografia {
+  width: 35%;
+  height: auto;
+  border-radius: 7px;
+  display: block;
+  margin: 20px auto;
+}
+
+img#carlo,
+img#jovem,
+img#eucaristia,
+img#morte,
+img#evangelizar,
+img#beato,
+img#santo,
+.img-decorada {
+  width: 30%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.video-container {
+  position: relative;
+  width: 600px;
+  height: 391px;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  margin: 20px auto;
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+
+ img {
+      width: 80%;
+      max-width: 400px;
+      height: auto;
+      border-radius: 10px;
+      border: 5px solid #fff;
+      outline: 2px solid #800000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+      filter: brightness(1) contrast(1) saturate(1);
+    }
+
+
+    /* Hover com zoom e aumento de brilho, contraste e saturação */
+    img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      filter: brightness(1.1) contrast(1.0) saturate(1.1);
+    }
+
+.img-decorada {
+      width: 80%;
+      max-width: 500px;
+      height: auto;
+      border-radius: 10px;
+      border: 5px solid #fff;
+      outline: 2px solid #800000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+
+
+    .img-decorada:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+    }
+
+    
+
+
+    
+     #fade {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #fffbe6, #fffaf1, #ffffff);
+    z-index: 9999;
+    opacity: 1;
+    pointer-events: none;
+    animation: fadeOut 1.2s ease forwards; /* duração do fade */
+  }
+
+  @keyframes fadeOut {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Fade de saída ao trocar de página */
+  body.fade-leave {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+
+
+
+
+
+#btnTopo {
+  display: none;
+  position: fixed;
+  bottom: 10px;
+  right: 20px;
+  z-index: 99;
+  font-size: 18px;
+  background-color: #800000;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+#btnTopo:hover {
+  background-color: #a00000;
+}
+
+  .btn-youtube {
+    display: inline-block;
+    background-color: #800000;  /* vermelho vinho */
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: all 0.3s ease;  /* transição suave */
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Efeito quando o mouse passa */
+  .btn-youtube:hover {
+    background-color: #a00000;  /* vermelho mais claro */
+    transform: scale(1.05);     /* aumenta um pouquinho */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    color: #fff5e1;             /* leve tom bege no texto */
+  }
+
+  /* Efeito ao clicar */
+  .btn-youtube:active {
+    transform: scale(0.97);
+  }
+
+
+/* ================= RESPONSIVIDADE ================= */
+
+/* -------- TABLET -------- */
+
+@media (max-width: 900px){
+
+  header{
+    padding:30px 15px;
+  }
+
+  h1{
+    font-size:1.6rem;
+  }
+
+  main{
+    padding:18px;
+  }
+
+  nav a{
+    margin:5px 8px;
+    padding:8px 12px;
+    font-size:0.95rem;
+  }
+
+  /* imagens */
+
+  img{
+    width:100%;
+    max-width:320px;
+    height:auto;
+    margin:10px auto;
+    display:block;
+  }
+
+  img#carlo,
+  img#jovem,
+  img#eucaristia,
+  img#morte,
+  img#evangelizar,
+  img#beato,
+  img#santo,
+  .img-decorada {
+    width: 90%;
+    max-width: 280px;
+    height: auto;
+  }
+
+  #fiechtt,
+  #erdingmilagree{
+    width:100%;
+    max-width:320px;
+    height:auto;
+  }
+
+  /* botões milagres */
+
+  .botao-milagre{
+    width:95%;
+    margin:8px auto;
+  }
+
+}
+
+
+/* -------- CELULAR -------- */
+
+@media (max-width:600px){
+
+  h1{
+    font-size:1.4rem;
+  }
+
+  h2{
+    font-size:1.3rem;
+  }
+
+  p{
+    font-size:0.95rem;
+    line-height:1.5;
+  }
+
+  main{
+    padding:15px;
+  }
+
+  /* NAV */
+
+  nav a{
+    margin:3px;
+    padding:7px 10px;
+    font-size:0.9rem;
+  }
+
+  /* BOTÕES DE FILTRO */
+
+  .filtros button{
+    padding:8px 14px;
+    font-size:0.9rem;
+  }
+
+  /* BOTÕES MILAGRE */
+
+  .botao-milagre{
+    width:95%;
+    margin:8px auto;
+    font-size:0.95rem;
+  }
+
+  /* conteúdo milagres */
+
+  .conteudo-milagre{
+    padding:10px;
+  }
+
+  /* imagens */
+
+  img{
+    width:100%;
+    max-width:300px;
+    height:auto;
+  }
+
+  img#carlo,
+  img#jovem,
+  img#eucaristia,
+  img#morte,
+  img#evangelizar,
+  img#beato,
+  img#santo,
+  .img-decorada {
+    width: 95%;
+    max-width: 280px;
+    height: auto;
+    margin: 15px auto;
+  }
+
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+  header {
+    padding: 20px 10px;
+  }
+
+  h1 {
+    font-size: 1.3rem;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+  }
+
+  main {
+    padding: 10px;
+  }
+
+  nav a{
+    margin:2px;
+    padding:6px 4px;
+    font-size:0.85rem;
+  }
+
+  img {
+    width: 80%;
+    max-width: 200px;
+    height: auto;
+    margin: 12px auto;
+  }
+
+  .video-container {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+
+
+/* -------- CELULAR PEQUENO -------- */
+
+@media (max-width:380px){
+
+  h1{
+    font-size:1.2rem;
+  }
+
+  h2{
+    font-size:1.1rem;
+  }
+
+  p{
+    font-size:0.9rem;
+  }
+
+  nav a{
+    font-size:0.75rem;
+    padding:5px 6px;
+    margin:2px;
+  }
+
+  img#carlo,
+  img#jovem,
+  img#eucaristia,
+  img#morte,
+  img#evangelizar,
+  img#beato,
+  img#santo,
+  .img-decorada {
+    width: 95%;
+    max-width: 260px;
+    height: auto;
+    margin: 12px auto;
+  }
+
+}
+
+
+/* -------- SEGURANÇA (evitar scroll lateral) -------- */
+
+html,body{
+  max-width:100vw;
+  overflow-x:hidden;
+}
+
+
+    </style>
+    
+    
+    
+    
+    
+    
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Milagres Eucarísticos - Caminho de Santidade</title>
+      
+      
+    </head>
+    <body>
+
+      <div id="fade"></div>
+
+      <header>
+        
+        <h1>Biografia de São Carlo Acutis</h1>
+        
+      </header>
+    
+      <nav>
+        <a href="inicio.html">Início</a>
+        <a href="milagres.html">Milagres</a>
+        <a href="biografia.html">São Carlo</a>
+        <a href="oracoes.html">Orações</a>
+        <a href="virgem maria.html">Virgem Maria</a>
+        
+      </nav>
+    
+      <main>
+        <section>
+          <center><h2>Conheça a história de São Carlo Acutis</h2></center>
+         <center> <img src="Carlo_Acutis.jpg" id="carlo" alt="Exemplo Carlo Acutis" class="img-decorada" loading="lazy"></center>
+         
+          <blockquote>“Todos nascem como originais, mas muitos morrem como cópias.” — São Carlo Acutis</blockquote>
+        <br><br><br>
+
+
+
+
+
+
+        <center><h2>Nascimento e Juventude</h2 id="nascimento"></center>
+            <p>Carlo Acutis nasceu em 3 de maio de 1991, em Londres, na Inglaterra, onde seus pais, Andrea Acutis e Antonia Salzano, trabalhavam. Ainda muito pequeno, a família se mudou para Milão, na Itália, onde Carlo cresceu. Seus pais não eram muito religiosos, mas Carlo, desde os primeiros anos de vida, demonstrava uma profunda inclinação espiritual.
+
+
+                Com apenas três anos, começou a demonstrar interesse por Jesus e pela Virgem Maria. Aos quatro, pedia para visitar igrejas e, ao passar diante de uma, queria entrar para “dizer olá a Jesus”.
+               
+                </p>
+            <center><img src="carlo_crianca.jpg" id="jovem" alt="Exemplo Carlo Acutis" class="img-decorada" loading="lazy"></center>
+        <br><br>
+
+
+
+
+        <center><h2>Amor pela Eucaristia</h2></center>
+            <p>Desde os sete anos, quando recebeu a Primeira Comunhão, Carlo passou a frequentar a Missa diariamente e a adorar o Santíssimo Sacramento sempre que podia. Ele dizia: </p>
+            <blockquote>“A Eucaristia é a minha autoestrada para o Céu.”</blockquote>
+            <p>Para Carlo, Jesus vivo na Hóstia consagrada era o centro da vida. Ele rezava o terço diariamente, lia a vida dos santos e amava ajudar os pobres.Ele colocava Jesus no centro de sua vida. Suas virtudes, como a caridade, paciência, bondade e alegria, brotavam da intimidade com Cristo Eucarístico.</p>   
+           
+            <center><img src="eucaristia.jpeg" id="eucaristia" alt="Exemplo Carlo Acutis" class="img-decorada" loading="lazy"></center>
+        <br><br>
+
+
+
+
+
+
+        <center><h2>O Jovem Evangelizador Digital</h2></center>
+            <p>Apaixonado por informática, Carlo usava seus dons para evangelizar pela internet. Ele aprendeu programação sozinho, dominava softwares e linguagens complexas e chegou a montar sites, editar vídeos e criar apresentações digitais.
+
+
+                Entre os 11 e 14 anos, desenvolveu um projeto para catalogar todos os milagres eucarísticos já reconhecidos pela Igreja. O site foi traduzido para diversos idiomas e virou uma exposição itinerante, que já percorreu mais de 17 mil paróquias no mundo.
+               
+                Carlo sabia que a internet podia ser um campo missionário:
+                <blockquote>“A internet pode ser usada para coisas boas, para espalhar a verdade. O problema é quando fazemos dela um ídolo.”</blockquote></p>
+                <center><img src="carlo-comp.jpg" id="evangelizar" alt="Exemplo Carlo Acutis" class="img-decorada" loading="lazy"></center>
+            <br><br>
+
+
+
+
+
+
+       <center><h2>Doença e Morte</h2></center>
+            <p>Em 2006, aos 15 anos,Carlo foi diagnosticado com uma leucemia do tipo M3, muito agressiva. Ele enfrentou a doença com serenidade e fé. Recusou tratamentos que causariam sofrimento excessivo e ofereceu tudo “pelos pecados dos jovens” e pela Igreja.
+
+
+                Disse à sua mãe:
+                <blockquote>“Eu morro feliz, porque não desperdicei nem um minuto da minha vida com coisas que não agradam a Deus.”</blockquote>
+                Faleceu em 12 de outubro de 2006, no hospital San Gerardo, em Monza, Itália. Foi sepultado em Assis</p>
+        <br><br>        
+            <center><img src="morte.jpg" id="morte" alt="Exemplo Carlo Acutis" class="img-decorada" loading="lazy"></center>
+        <br><br>
+
+
+
+
+        <center><h2> Beatificação e Milagre no Brasil</h2></center>
+            <p>Após sua morte, muitas graças e conversões começaram a ser atribuídas à sua intercessão. Em 2013, iniciou-se seu processo de beatificação.
+
+
+                O milagre reconhecido aconteceu em Campo Grande (MS), Brasil, em 2013, com um menino que sofria de uma doença congênita no pâncreas e foi curado completamente após rezar com uma relíquia de Carlo.
+               
+                No dia 10 de outubro de 2020, Carlo foi beatificado na Basílica de São Francisco de Assis, com seu corpo exposto incorrupto, vestido com calça jeans, tênis Nike e moletom. Um verdadeiro santo moderno.
+                </p>
+                <br><br>
+                <center><img src="beatificação.jpg" id="beato" alt="Exemplo Carlo Acutis" class="img-decorada" loading="lazy"></center>
+                <br><br>
+
+
+        <center><h2>São Carlo Acutis: O Santo Original</h2></center> 
+        <p>No dia 7 de setembro de 2025, Carlo Acutis foi canonizado oficialmente pela Igreja Católica, tornando-se o primeiro santo millennial da história. A cerimônia aconteceu na Praça de São Pedro, no Vaticano, e foi presidida pelo Papa Leão XIV.
+
+Carlo, que já era conhecido como o "padroeiro não oficial da internet", agora é reconhecido oficialmente como São Carlo Acutis, modelo de santidade para os jovens e para a era digital. Seu testemunho de fé, humildade, amor pela Eucaristia e uso da tecnologia para evangelizar conquistou o coração de milhões ao redor do mundo.</p>
+         <center><img src="sao_carloo.jpg" id="santo" alt="Exemplo Carlo Acutis" class="img-decorada" loading="lazy"></center>       
+        <br><br>       
+        <br><br>
+        
+      <section>
+      <center><h2 class="center">Documentário da MBC sobre Carlo Acutis</h2></center>
+ <center>
+  <a href="https://youtu.be/TU24y3I_H2U?si=am0IG-blc8FXY3rn" 
+     target="_blank" 
+     class="btn-youtube">
+    ▶️ Assistir no YouTube
+  </a>
+</center>
+
+      
+    </section>
+  </main>
+
+    <button id="btnTopo" title="Voltar ao topo">↑</button>
+
+      <footer>
+        <p>&copy; 2025 - Site Devocional dos Milagres Eucarísticos | Todos os direitos consagrados</p>
+      </footer>
+<script>
+const btnTopo = document.getElementById('btnTopo');
+
+window.addEventListener('scroll', () => {
+  const alturaPagina = document.documentElement.scrollHeight;
+  const posicaoAtual = window.scrollY + window.innerHeight;
+
+  // mostra/oculta botão
+  btnTopo.style.display = window.scrollY > 300 ? 'block' : 'none';
+
+  // cor padrão inicial (vermelho)
+  btnTopo.style.background = '#800000';
+  btnTopo.style.color = 'white';
+
+  // no fim volta para cor do body
+  if (posicaoAtual >= alturaPagina - 150) {
+    btnTopo.style.background = '#fdf9f1';
+    btnTopo.style.color = '#3b1f1f';
+  }
+});
+
+btnTopo.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Fade de entrada ao carregar a página
+window.addEventListener('load', () => {
+  const fade = document.getElementById('fade');
+  fade.classList.add('fade-out');
+  setTimeout(() => fade.remove(), 1200); // remove o div após o fade
+});
+
+// Fade de saída ao navegar para outra página
+window.addEventListener('beforeunload', () => {
+  document.body.classList.add('fade-leave');
+});
+
+// Esconder nav ao descer, mostrar ao subir
+let prevScrollPos = window.scrollY;
+const nav = document.querySelector('nav');
+
+window.addEventListener('scroll', () => {
+  let currentScrollPos = window.scrollY;
+  if (currentScrollPos > prevScrollPos) {
+    nav.style.display = 'none';
+  } else {
+    nav.style.display = '';
+  }
+  prevScrollPos = currentScrollPos;
+});
+</script>
+
+
+
+
+
+
